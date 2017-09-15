@@ -64,7 +64,7 @@ Há diversos exemplos de uso no código. Seguem trechos:
     }
 ```
 
-**Children2Controller**
+**Children2Controller** - Area / Children / Controllers
 ```csharp
     public class Children2Controller : Controller
     {
