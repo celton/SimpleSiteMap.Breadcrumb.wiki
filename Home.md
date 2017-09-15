@@ -29,6 +29,50 @@ SimpleSiteMapControllerContainer.Start();
 (...)
 ```
 
-##Uso
+## Uso
+
+Há diversos exemplos de uso no código. Seguem trechos:
+
+**HomeController**
+```csharp
+    public class HomeController : Controller
+    {
+        [SimpleSiteMapController("Início")]
+        public ActionResult Index()
+        {
+            return View();
+        }
+
+        [SimpleSiteMapController("Parent - 1")]
+        public ActionResult Parent1()
+        {
+            return View();
+        }
 
 
+        [SimpleSiteMapController("Parent - 2")]
+        public ActionResult Parent2()
+        {
+            return View();
+        }
+
+        [SimpleSiteMapController("I'm the Brother", "Home", "Parent2")]
+        public ActionResult BrotherOfParent2()
+        {
+            return View();
+        }
+    }
+```
+
+**Children2Controller**
+```csharp
+    public class Children2Controller : Controller
+    {
+        // GET: Children/Children2
+        [SimpleSiteMapController("Children - 2", "Home", "Parent2")]
+        public ActionResult Index()
+        {
+            return View();
+        }
+    }
+```
